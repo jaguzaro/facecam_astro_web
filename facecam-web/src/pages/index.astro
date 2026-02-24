@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LoginForm from '../components/LoginForm.astro';
+import WebcamView from '../components/WebcamView.astro';
+---
+
+<BaseLayout title="FaceCam">
+  <main class="relative w-full h-dvh">
+    <WebcamView />
+    <LoginForm />
+  </main>
+</BaseLayout>
+
+<script>
+  const loginOverlay = document.getElementById('login-overlay')!;
+  const loginForm = document.getElementById('login-form')! as HTMLFormElement;
+  const webcamContainer = document.getElementById('webcam-container')!;
+  const webcamVideo = document.getElementById('webcam-video')! as HTMLVideoElement;
+  const displayNombre = document.getElementById('display-nombre')!;
+  const displayCarnet = document.getElementById('display-carnet')!;
+  const btnStop = document.getElementById('btn-stop')!;
+
+  let mediaStream: MediaStream | null = null;
+
+  async function startWebcam(): Promise<boolean> {
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+          facingMode: 'user',
+        },
+        audio: false,
+      });
+      webcamVideo.srcObject = mediaStream;
+      return true;
+    } catch (err) {
+      console.error('Error accessing webcam:', err);
+      alert('No se pudo acceder a la camara. Verifica los permisos del navegador.');
+      return false;
+    }
+  }
+
+  function stopWebcam() {
+    if (mediaStream) {
+      mediaStream.getTracks().forEach((track) => track.stop());
+      mediaStream = null;
+    }
+    webcamVideo.srcObject = null;
+  }
+
+  function showWebcam(nombre: string, carnet: string) {
+    displayNombre.textContent = nombre;
+    displayCarnet.textContent = `Carnet: ${carnet}`;
+
+    webcamContainer.classList.remove('opacity-0', 'pointer-events-none');
+    webcamContainer.classList.add('opacity-100');
+
+    loginOverlay.classList.add('opacity-0', 'pointer-events-none');
+    setTimeout(() => {
+      loginOverlay.style.display = 'none';
+    }, 700);
+  }
+
+  function showLogin() {
+    loginOverlay.style.display = '';
+    void loginOverlay.offsetHeight;
+    loginOverlay.classList.remove('opacity-0', 'pointer-events-none');
+
+    webcamContainer.classList.add('opacity-0', 'pointer-events-none');
+    webcamContainer.classList.remove('opacity-100');
+  }
+
+  loginForm.addEventListener('submit', async (e: Event) => {
+    e.preventDefault();
+
+    const formData = new FormData(loginForm);
+    const nombre = (formData.get('nombre') as string).trim();
+    const carnet = (formData.get('carnet') as string).trim();
+
+    if (!nombre || !carnet) return;
+
+    const success = await startWebcam();
+    if (success) {
+      showWebcam(nombre, carnet);
+    }
+  });
+
+  btnStop.addEventListener('click', () => {
+    stopWebcam();
+    showLogin();
+    loginForm.reset();
+  });
+</script>

@@ -1,0 +1,58 @@
+---
+
+---
+
+<div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-surface/80 backdrop-blur-xl transition-all duration-700 ease-out">
+  <!-- Background gradient orbs -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-1/4 -left-1/4 w-1/2 h-1/2 rounded-full bg-primary/10 blur-3xl animate-pulse"></div>
+    <div class="absolute -bottom-1/4 -right-1/4 w-1/2 h-1/2 rounded-full bg-primary/5 blur-3xl animate-pulse [animation-delay:1s]"></div>
+  </div>
+
+  <!-- Glass card -->
+  <div class="relative w-full max-w-md mx-4 p-8 rounded-3xl border border-surface-glass-border bg-surface-glass backdrop-blur-2xl shadow-2xl">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/15 mb-4">
+        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-semibold tracking-tight">FaceCam</h1>
+      <p class="text-text-muted text-sm mt-1">Ingresa tus datos para continuar</p>
+    </div>
+
+    <!-- Form -->
+    <form id="login-form" class="space-y-5">
+      <div>
+        <label for="nombre" class="block text-sm font-medium text-text-muted mb-2">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          required
+          autocomplete="name"
+          placeholder="Tu nombre completo"
+          class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-text placeholder-text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
+        />
+      </div>
+      <div>
+        <label for="carnet" class="block text-sm font-medium text-text-muted mb-2">Carnet</label>
+        <input
+          type="text"
+          id="carnet"
+          name="carnet"
+          required
+          placeholder="Tu numero de carnet"
+          class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-text placeholder-text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
+        />
+      </div>
+      <button
+        type="submit"
+        class="w-full py-3 px-4 mt-2 rounded-xl bg-primary text-surface font-semibold text-sm tracking-wide hover:bg-primary-hover active:scale-[0.98] transition-all duration-200 cursor-pointer"
+      >
+        Iniciar Camara
+      </button>
+    </form>
+  </div>
+</div>

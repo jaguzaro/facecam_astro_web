@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: oklch(0.15 0.02 260);
+  --color-surface-glass: oklch(0.18 0.02 260 / 0.6);
+  --color-surface-glass-border: oklch(0.35 0.02 260 / 0.3);
+  --color-primary: oklch(0.75 0.18 200);
+  --color-primary-hover: oklch(0.80 0.20 200);
+  --color-text: oklch(0.95 0.01 260);
+  --color-text-muted: oklch(0.65 0.02 260);
+  --font-family-sans: 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+  height: 100dvh;
+  width: 100dvw;
+  margin: 0;
+}
